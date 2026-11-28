@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuestNet</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="chrome">
+  <div class="tabsbar" data-tauri-drag-region="deep">
+    <img class="brand" src="logo.png" alt=""><span class="brand-name">QUESTNET</span>
+    <div id="tabs-track" class="tabs-track"><div id="tabs" class="tabs" role="tablist"></div><button id="add-tab" type="button" class="icon" title="Новая вкладка" data-i18n-title="Новая вкладка" aria-label="Новая вкладка" data-i18n-aria="Новая вкладка">＋</button></div>
+    <div class="titlebar-drag" data-tauri-drag-region title="Перетащить окно" data-i18n-title="Перетащить окно"></div>
+    <div class="window-controls" data-tauri-drag-region="false" role="group" aria-label="Управление окном" data-i18n-aria="Управление окном">
+      <button id="window-minimize" class="window-control" type="button" title="Свернуть" aria-label="Свернуть" data-i18n-title="Свернуть" data-i18n-aria="Свернуть"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10"/></svg></button>
+      <button id="window-maximize" class="window-control" type="button" title="Развернуть" aria-label="Развернуть" data-i18n-title="Развернуть" data-i18n-aria="Развернуть"><svg class="maximize-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5h9v9h-9z"/></svg><svg class="restore-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 5.5h7v7h-7zM3.5 10V3.5H10"/></svg></button>
+      <button id="window-close" class="window-control window-close" type="button" title="Закрыть окно" aria-label="Закрыть окно" data-i18n-title="Закрыть окно" data-i18n-aria="Закрыть окно"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+    </div>
+  </div>
+  <div class="addressbar">
+    <button class="icon" data-nav="back" title="Назад" data-i18n-title="Назад">←</button><button class="icon" data-nav="forward" title="Вперёд" data-i18n-title="Вперёд">→</button><button class="icon" data-nav="reload" title="Обновить" data-i18n-title="Обновить">↻</button><button class="icon" data-page="home" title="Домой" data-i18n-title="Домой" aria-label="Домой" data-i18n-aria="Домой">⌂</button>
+    <form id="address-form"><span>⌕</span><input id="address" autocomplete="off" spellcheck="false" placeholder="Поиск или адрес сайта" data-i18n-placeholder="Поиск или адрес сайта"><button type="button" id="translate" class="icon" title="Перевести страницу" data-i18n-title="Перевести страницу" hidden>文</button><button type="button" id="bookmark" class="icon" title="Добавить закладку" data-i18n-title="Добавить закладку">☆</button></form>
+    <div class="toolbar-actions" role="group" aria-label="Панель браузера" data-i18n-aria="Панель браузера">
+      <button type="button" class="toolbar-action" id="video-pip" title="Мини-плеер" data-i18n-title="Мини-плеер" aria-label="Мини-плеер" data-i18n-aria="Мини-плеер"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="15" rx="2"/><rect x="11" y="11" width="8" height="6" rx="1"/></svg><span data-i18n-text="Мини-плеер">Мини-плеер</span></button>
+      <button type="button" class="toolbar-action" data-page="history" title="История" data-i18n-title="История" aria-label="История" data-i18n-aria="История"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg><span data-i18n-text="История">История</span></button>
+      <button type="button" class="toolbar-action" data-page="vault" title="Пароли" data-i18n-title="Пароли" aria-label="Пароли" data-i18n-aria="Пароли"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="9" r="5"/><path d="m11.5 12.5 8 8 2-2-2-2 1.5-1.5-2-2-1.5 1.5-3-3"/></svg><span data-i18n-text="Пароли">Пароли</span></button>
+      <button type="button" class="toolbar-action" data-page="downloads" title="Загрузки" data-i18n-title="Загрузки" aria-label="Загрузки" data-i18n-aria="Загрузки"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 17v3h14v-3"/></svg><span data-i18n-text="Загрузки">Загрузки</span></button>
+      <button type="button" class="toolbar-action" data-page="extensions" title="Расширения" data-i18n-title="Расширения" aria-label="Расширения" data-i18n-aria="Расширения"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h3a2.5 2.5 0 1 1 5 0h3v6h-1a2.5 2.5 0 1 0 0 5h1v6h-6v-1a2.5 2.5 0 1 0-5 0v1H3v-6h1a2.5 2.5 0 1 0 0-5H3V3h6Z"/></svg><span data-i18n-text="Расширения">Расширения</span></button>
+      <button type="button" class="toolbar-action" data-page="ai" title="QuestAI" aria-label="QuestAI"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 4v4M2 13h2m16 0h2M9 12h.1m5.9 0h.1M9 16h6"/></svg><span>QuestAI</span></button>
+      <button type="button" class="toolbar-action toolbar-settings" data-page="settings" title="Настройки" data-i18n-title="Настройки" aria-label="Настройки" data-i18n-aria="Настройки"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a8.6 8.6 0 0 0 0-6l1.3-1-1.5-2.6-1.6.6a8.5 8.5 0 0 0-5.2-3L12 1H9l-.4 2a8.5 8.5 0 0 0-4.1 3l-1.6-.6L1.5 8l1.3 1a8.6 8.6 0 0 0 0 6l-1.3 1 1.4 2.6 1.6-.6a8.5 8.5 0 0 0 4.1 3L9 23h3l.4-2a8.5 8.5 0 0 0 5.2-3l1.6.6 1.5-2.6z" transform="translate(1) scale(.92 1)"/></svg><span data-i18n-text="Настройки">Настройки</span></button>
+    </div>
+  </div>
+  <div id="bookmarks-bar" class="bookmarks-bar"></div>
+</header>
+<div class="body">
+  <aside id="sidebar">
+    <button class="sidebar-btn" data-page="home" title="Домой" data-i18n-title="Домой">⌂</button>
+    <button class="sidebar-btn" data-page="bookmarks" title="Закладки" data-i18n-title="Закладки">☆</button>
+    <button class="sidebar-btn" data-page="history" title="История" data-i18n-title="История">◷</button>
+    <button class="sidebar-btn" data-page="ai" title="QuestAI">✦</button>
+    <div id="quick-sidebar" class="quick-sidebar"></div>
+    <button class="sidebar-btn gx-toggle" id="gx-toggle" title="GX Control">◫</button>
+    <div id="gx-panel" class="gx-panel" hidden><b>GX Control</b><label><span data-i18n-text="Лимит ОЗУ">Лимит ОЗУ</span> <output id="gx-ram-value"></output><input id="gx-ram" type="range" min="512" max="16384" step="256"></label><label><span data-i18n-text="Лимит CPU">Лимит CPU</span> <output id="gx-cpu-value"></output><input id="gx-cpu" type="range" min="5" max="100" step="5"></label><small data-i18n-text="При превышении QuestNet попробует приостановить фоновые вкладки; жёсткие лимиты не устанавливаются.">При превышении QuestNet попробует приостановить фоновые вкладки; жёсткие лимиты не устанавливаются.</small><label class="gx-check"><input id="gx-enabled" type="checkbox"><span data-i18n-text="Отслеживать лимиты">Отслеживать лимиты</span></label><button class="secondary" data-page="hot" data-i18n-text="Активные вкладки">Активные вкладки</button></div>
+    <div class="spacer"></div><button class="sidebar-btn" data-page="settings" title="Настройки" data-i18n-title="Настройки">⚙</button>
+  </aside>
+  <main id="viewport"><div id="page" class="page"></div></main>
+</div>
+<footer class="statusbar"><span id="status-page">QuestNet · Домой</span><div><span id="status-bookmarks">☆ 0</span><span id="status-tabs">◎ 1</span><span class="status-accent">●</span> QuestNet</div></footer>
+<div id="panel-host" class="panel-host" hidden><div id="panel-surface" class="panel-surface" role="dialog" aria-modal="false" aria-labelledby="panel-title"><header class="panel-head"><div id="panel-head-content"><span class="panel-symbol">✦</span><strong id="panel-title"></strong></div><button id="panel-close" type="button" title="Закрыть" data-i18n-title="Закрыть" aria-label="Закрыть" data-i18n-aria="Закрыть">×</button></header><div id="panel-body" class="panel-body"></div></div></div>
+<div id="suggestions" class="suggestions" role="listbox" hidden></div>
+<div id="translation-confirm" class="overlay" hidden><section class="tutorial" role="dialog" aria-modal="true" aria-labelledby="translation-confirm-title"><h2 id="translation-confirm-title" data-i18n-text="Перевести страницу">Перевести страницу</h2><p class="muted" data-i18n-text="Полный адрес страницы будет отправлен сервису перевода. Не переводите таким способом страницы с конфиденциальными данными в адресе.">Полный адрес страницы будет отправлен сервису перевода. Не переводите таким способом страницы с конфиденциальными данными в адресе.</p><div class="tutorial-actions"><button id="translation-cancel" class="secondary" data-i18n-text="Отмена">Отмена</button><button id="translation-go" class="primary" data-i18n-text="Перевести">Перевести</button></div></section></div>
+<div id="tutorial-overlay" class="overlay" hidden><section class="tutorial" role="dialog" aria-modal="true" aria-labelledby="tutorial-title"><p id="tutorial-step" class="eyebrow"></p><h2 id="tutorial-title"></h2><p id="tutorial-text" class="muted"></p><div class="tutorial-actions"><button id="tutorial-skip" class="secondary" data-i18n-text="Пропустить">Пропустить</button><button id="tutorial-next" class="primary" data-i18n-text="Далее">Далее</button></div></section></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<template id="home-template">
+  <section class="home">
+    <div class="home-inner">
+      <div class="home-top"><div><div class="eyebrow">✦ QUESTNET · GX THEME</div><p id="home-greeting" class="home-greeting"></p></div><div class="home-top-right"><div class="home-time"><span class="time-icon">◷</span><div><div id="home-clock"></div><div id="home-date"></div></div></div></div></div>
+      <div class="home-hero"><img class="hero-logo hero-logo--dark" src="assets/hero-logo-dark.png" alt="QuestNet"><img class="hero-logo hero-logo--light" src="assets/hero-logo-light.png" alt="QuestNet"><h1 data-i18n-text="Добро пожаловать в QuestNet">Добро пожаловать в QuestNet</h1><p class="home-subtitle" data-i18n-text="Геймерский браузер нового поколения">Геймерский браузер нового поколения</p><form id="home-search" class="home-search"><span class="search-icon">⌕</span><input name="q" placeholder="Поиск или адрес сайта" data-i18n-placeholder="Поиск или адрес сайта" aria-label="Поиск" data-i18n-aria="Поиск"><kbd>ENTER</kbd><button class="sr-only" data-i18n-text="Поиск">Поиск</button></form></div>
+      <div class="home-grid"><div class="home-links"><h3 class="home-caption"><span>◎</span> <span data-i18n-text="Быстрый доступ">Быстрый доступ</span></h3><div id="tiles" class="tiles"></div><div id="home-bookmarks"></div></div>
+        <aside class="home-gx"><div class="home-gx-head"><b>◈ GX Control</b><span data-i18n-text="РЕСУРСЫ">РЕСУРСЫ</span></div><p class="home-gx-note" data-i18n-text="Приблизительные ресурсы QuestNet; шкала RAM — доля порога GX Control">Приблизительные ресурсы QuestNet; шкала RAM — доля порога GX Control</p><div class="gx-stat"><div><span>CPU</span><strong id="home-cpu">—</strong></div><div class="gx-meter"><i id="home-cpu-bar"></i></div></div><div class="gx-stat"><div><span>RAM</span><strong id="home-ram">—</strong></div><div class="gx-meter"><i id="home-ram-bar"></i></div></div><p class="home-gx-foot" data-i18n-text="Данные появятся, когда открыта вкладка сайта">Данные появятся, когда открыта вкладка сайта</p><button id="home-gx-open" class="secondary" type="button" data-i18n-text="Открыть Hot Tabs Killer">Открыть Hot Tabs Killer</button></aside>
+      </div>
+    </div>
+    <div class="overlay" id="quick-overlay" hidden><section class="tutorial quick-dialog" role="dialog" aria-modal="true" aria-labelledby="quick-title"><h2 id="quick-title" data-i18n-text="Добавить сайт">Добавить сайт</h2><form id="quick-form" class="quick-form"><label><span data-i18n-text="Название сайта">Название сайта</span><input name="name" maxlength="50" required></label><label><span data-i18n-text="Адрес сайта">Адрес сайта</span><input name="url" placeholder="https://example.com" required></label><label><span data-i18n-text="Своя иконка сайта (необязательно)">Своя иконка сайта (необязательно)</span><input name="icon" type="file" accept="image/png,image/jpeg,image/webp,image/gif"></label><div class="tutorial-actions"><button class="secondary" type="button" id="quick-cancel" data-i18n-text="Отмена">Отмена</button><button class="primary" type="submit" data-i18n-text="Добавить">Добавить</button></div></form></section></div>
+  </section>
+</template>
+</body>
+</html>
