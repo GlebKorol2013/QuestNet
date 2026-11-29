@@ -1,0 +1,9 @@
+node_modules/
+target/
+src-tauri/target/
+src-tauri/gen/
+.gradle/
+QuestNet.exe
+WebView2Loader.dll
+*.log
+.env
