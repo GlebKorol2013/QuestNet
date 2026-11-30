@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 840" preserveAspectRatio="xMidYMid slice">
+ <defs><radialGradient id="glow"><stop stop-color="#2c070a"/><stop offset=".55" stop-color="#100409"/><stop offset="1" stop-color="#030204"/></radialGradient><linearGradient id="tri" x2="0" y2="1"><stop stop-color="#75121b"/><stop offset="1" stop-color="#24070c"/></linearGradient><filter id="f"><feGaussianBlur stdDeviation="8"/></filter></defs>
+ <rect width="1440" height="840" fill="url(#glow)"/>
+ <path d="M0 820 450 500 720 700 930 490 1440 840Z" fill="#18060a"/><path d="M280 840 490 570 635 650 720 525 855 685 974 562 1200 840Z" fill="#24070b" opacity=".65"/>
+ <g transform="translate(720 410)" fill="none" stroke="#8b1d25" opacity=".42"><circle r="290" stroke-width="3"/><circle r="275" stroke-width="1" stroke-dasharray="2 20"/><circle r="245" stroke-width="2"/><circle r="180" stroke-width="2"/><circle r="110" stroke-width="1.5"/><circle r="290" stroke-width="4" stroke-dasharray="3 14"/><path d="M-360 0H360 M0-360V360 M-210-210 210 210 M210-210-210 210" stroke-width="1"/><path d="M-80 0H80M0-80V80" stroke-width="2"/><circle r="22" stroke-width="2"/></g>
+ <g transform="translate(720 410)" fill="url(#tri)" opacity=".62"><path d="M0-390-24-255 0-275 24-255Z"/><path d="M0 390-24 255 0 275 24 255Z"/><path d="M-390 0-255-24-275 0-255 24Z"/><path d="M390 0 255-24 275 0 255 24Z"/></g>
+ <circle cx="720" cy="410" r="298" fill="none" stroke="#c51c2a" opacity=".12" stroke-width="5" filter="url(#f)"/>
+</svg>
