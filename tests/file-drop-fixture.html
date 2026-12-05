@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuestNet — проверка перетаскивания файлов</title>
+<style>
+body{font:16px system-ui,sans-serif;background:#17171c;color:#f5f5f5;max-width:720px;margin:50px auto;padding:0 20px;line-height:1.5}
+#drop{border:2px dashed #888;border-radius:12px;padding:50px 20px;text-align:center;background:#25252c}
+#drop.active{border-color:#fa4040;background:#3d2428}button{font:inherit}input{margin-top:18px}li{overflow-wrap:anywhere}.note{color:#bbb}
+</style>
+</head>
+<body>
+<h1>Проверка перетаскивания файлов</h1>
+<p>Перетащите один или несколько файлов из Проводника в рамку. Можно также выбрать их кнопкой.</p>
+<div id="drop" aria-label="Область для файлов">Перетащите файлы сюда<br><input id="picker" type="file" multiple></div>
+<p id="status" role="status">Файлы ещё не выбраны.</p>
+<ul id="files"></ul>
+<p class="note">Проверочная страница показывает только имена и размеры файлов. Она не отправляет и не читает содержимое файлов.</p>
+<script>
+const zone=document.querySelector('#drop'), picker=document.querySelector('#picker'), status=document.querySelector('#status'), list=document.querySelector('#files');
+function show(files){const items=Array.from(files);list.replaceChildren();for(const file of items){const li=document.createElement('li');li.textContent=`${file.name} — ${file.size} байт`;list.appendChild(li)}status.textContent=items.length?`Выбрано файлов: ${items.length}`:'Файлы ещё не выбраны.';}
+for(const type of ['dragenter','dragover']) zone.addEventListener(type,event=>{event.preventDefault();zone.classList.add('active');});
+zone.addEventListener('dragleave',event=>{if(!zone.contains(event.relatedTarget))zone.classList.remove('active');});
+zone.addEventListener('drop',event=>{event.preventDefault();zone.classList.remove('active');show(event.dataTransfer.files);});
+picker.addEventListener('change',()=>show(picker.files));
+</script>
+</body>
+</html>

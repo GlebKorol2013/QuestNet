@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+const native=await readFile(new URL('../src-tauri/src/downloads.rs',import.meta.url),'utf8');
+const commands=await readFile(new URL('../src-tauri/src/commands.rs',import.meta.url),'utf8');
+const main=await readFile(new URL('../src-tauri/src/main.rs',import.meta.url),'utf8');
+assert.match(native,/std::fs::remove_file\(&p\)/);assert.doesNotMatch(native,/FOF_ALLOWUNDO|SHFileOperationW/);
+const drag=native.slice(native.indexOf('pub fn start_drag(app:AppHandle,id:u64)'),native.indexOf('pub async fn action('));
+assert.match(commands,/pub fn download_drag\(app:AppHandle,caller:Webview,id:u64\).*shell\(&caller\)/);
+assert.match(main,/commands::download_drag/);
+assert.match(drag,/OPERATIONS\.with/);assert.match(drag,/COREWEBVIEW2_DOWNLOAD_STATE_COMPLETED/);
+assert.match(drag,/op\.ResultFilePath/);assert.match(drag,/validate_file/);assert.match(drag,/GetAsyncKeyState/);
+assert.match(drag,/SHDoDragDrop/);assert.match(drag,/DROPEFFECT_COPY\|DROPEFFECT_MOVE/);assert.match(drag,/sourceMissing/);
+assert.doesNotMatch(drag,/remove_file|FO_DELETE|SHFileOperationW/);
+console.log('Download drag: opaque ID, completed file, native OLE and no manual deletion guarded (not tested on Windows)');
