@@ -1,0 +1,15 @@
+{
+  "name": "questnet",
+  "private": true,
+  "version": "1.3.3",
+  "scripts": {
+    "tauri": "tauri",
+    "test": "node tests/questai-bot.test.mjs && node tests/pip.test.mjs && node tests/shell.test.mjs && node tests/tab-reorder.test.mjs && node tests/file-drop.test.mjs && node tests/download-native.test.mjs && node tests/store-consent.test.mjs && node tests/store-click.test.mjs && node tests/extensions-ui.test.mjs && node tests/extensions-native-contract.test.mjs && node tests/webview-flags.test.mjs && node tests/network-deps.test.mjs"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "2.12.4",
+    "acorn": "8.15.0",
+    "jsdom": "26.1.0"
+  },
+  "type": "module"
+}
