@@ -1,0 +1,18 @@
+import { strict as assert } from 'node:assert';
+import { readFile } from 'node:fs/promises';
+const native=await readFile(new URL('../src-tauri/src/extensions.rs',import.meta.url),'utf8');
+const popup=await readFile(new URL('../src-tauri/src/extension_popup.rs',import.meta.url),'utf8');
+const commands=await readFile(new URL('../src-tauri/src/commands.rs',import.meta.url),'utf8');
+const capabilities=JSON.parse(await readFile(new URL('../src-tauri/capabilities/default.json',import.meta.url),'utf8'));
+assert.match(commands,/fn extension_remove\([^]*?shell\(&caller\)\?;crate::extensions::remove/);
+assert.match(popup,/fn extension_open_popup\([^]*?shell\(&caller\)\?;open/);
+assert.match(popup,/get_window\("main"\)/);assert.doesNotMatch(popup,/get_webview_window\("main"\)\.ok_or/);assert.match(popup,/known_enabled\(&id\)/);assert.match(popup,/data_directory\(crate::commands::profile\(\)\?\)\.browser_extensions_enabled\(true\)/);
+assert.match(popup,/url\.scheme\(\)=="chrome-extension"&&url\.host_str\(\)==Some\(origin\.as_str\(\)\)/);
+assert.match(popup,/on_new_window\(move\|url,_\|/);
+assert.match(popup,/popup-new-window-requested/);assert.match(popup,/feedback_url::capture/);assert.match(popup,/emit_to\("main","open-site-tab"/);assert.match(popup,/NewWindowResponse::Deny/);
+assert.match(popup,/popup_geometry::position/);assert.match(popup,/PhysicalPosition::new\(x,y\)/);assert.match(popup,/inner_size\(POPUP_W,POPUP_H\)\.decorations\(false\)/);assert.match(popup,/POPUP_W:f64=360\.0;const POPUP_H:f64=550\.0/);assert.match(commands,/on_new_window\(move \|url, _features\|/);assert.match(commands,/emit_to\("main",\s*"open-site-tab"/);assert.match(popup,/always_on_top\(true\)/);assert.match(popup,/FocusWatch/);assert.doesNotMatch(popup,/WindowEvent::Focused/);assert.match(popup,/toggle-close-existing/);assert.match(popup,/popup_geometry::clamp/);assert.match(popup,/set_size\(PhysicalSize/);assert.match(popup,/popup_navigation::navigate/);assert.match(popup,/extension-popup\.log/);
+assert.deepEqual(capabilities.webviews,['main']);
+const removal=native.slice(native.indexOf('    pub fn remove('),native.indexOf('    fn is_windows_device('));
+assert.match(removal,/GetBrowserExtensions/);assert.match(removal,/ext\.Remove\(&done\)/);assert.match(removal,/if status\.is_err\(\)/);assert.match(removal,/filesDeleted":files_deleted/);assert.match(removal,/store_dir/);assert.match(removal,/begin_removal/);
+assert.match(native,/manifest_id\(&path\)\.as_deref\(\)==Some\(id\)/);assert.match(removal,/remove-request-submitted/);assert.match(removal,/remove-completed-success/);
+console.log('Extensions native contracts: profile, origin restriction, caller and removal guards passed (static)');
